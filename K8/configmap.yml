@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: online-shop-config
+  namespace: online-shop
+data:
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+
+  PRODUCT_SERVICE_URL: "http://product-service:8081"
+  ORDER_SERVICE_URL: "http://order-service:8082"
+  USER_SERVICE_URL: "http://user-service:8083"
