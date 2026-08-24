@@ -22,7 +22,8 @@ spec:
       containers:
         - name: product-service
 
-          image: YOUR_DOCKERHUB_USERNAME/product-service:1.0
+          image: product-service:latest
+          imagePullPolicy: Never
 
           ports:
             - containerPort: 8081

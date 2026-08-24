@@ -1,0 +1,52 @@
+Online Shop Microservices – Kubernetes Deployment
+1. Project Overview
+
+This project demonstrates how to deploy a simple online-shop microservices application using Docker and Kubernetes.
+
+The application contains multiple Spring Boot microservices that communicate with each other. I used Minikube to create a local Kubernetes cluster and Kubernetes YAML manifests to deploy and manage the services.
+
+The main purpose of this task was to understand how microservices can be containerized and deployed together in Kubernetes.
+
+2. Deploying the Application
+
+First I started Minikube using Docker:
+
+minikube start --driver=docker
+
+Then I verified the cluster:
+
+kubectl get nodes
+
+I created the namespace:
+
+kubectl apply -f k8/namespace.yml
+
+Then I deployed Redis, configuration, secrets and the microservices.
+
+kubectl apply -f k8/redis.yml
+kubectl apply -f k8/configmap.yml
+kubectl apply -f k8/secret.yml
+
+kubectl apply -f k8/user-service.yml
+kubectl apply -f k8/product-service.yml
+kubectl apply -f k8/order-service.yml
+
+kubectl apply -f k8/api-gateway.yml
+kubectl apply -f k8/api-gateway-service.yml
+
+
+3. Checking the Deployment
+
+To check all Pods:
+
+kubectl get pods -n online-shop
+
+To check Deployments:
+
+kubectl get deployments -n online-shop
+
+To check Services:
+
+kubectl get services -n online-shop
+
+A successful deployment should show the application Pods in the Running state and the required replicas as READY.
